@@ -70,41 +70,148 @@
             <p class="font-bangla">
                 আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি যদি নতুন হন অথবা আপনার দক্ষতা বাড়াতে চান, আমাদের Interactive Lessons আপনাকে নিয়ে যাবে অন্য একটি Level এ
             </p>
+            <form class="flex flex-col gap-4 mt-5">
+                <input type="text" placeholder="Enter Your Name" class="input input-bordered w-full" required>
+                <input type="password" placeholder=".........." class="input input-bordered w-full" required>
+                <button type="submit" class="btn btn-primary w-32 mt-2">Get Started</button>
+            </form>
         </div>
         <div class="image flex-1">
-            <img src="./assets/hero-student.png" alt="">
+            <img class="w-full max-w-md mx-auto" src="./assets/hero-student.png" alt="">
         </div>
     </section>
 
     <section>
         <h2 class="text-4xl font-bold mb-8 text-center"><span class="text-sky-400">Let's</span>Learn Vocabulary</h2>
-        <div id="level-container" class="flex gap-4 flex-wrap justify-center">
+        <div id="level-container" class="flex gap-2 sm:gap-4 flex-wrap justify-center px-3">
 
         </div>
     </section>
-    <section id="word-container" class="bg-gray-100 p-10 w-11/12 mx-auto my-10 grid grid-cols-3 gap-5">
+    <section id="spinner" class="flex justify-center items-center py-10 hidden">
+        <span class="loading loading-bars loading-xl"></span>
+    </section>
+    <section class="flex justify-center px-4 mt-5">
+        <div class="join">
+            <div>
+                <label class="input validator join-item">
+                    <input id="input-search" class="w-full sm:w-80" type="text" placeholder="Search Vocabulary Now" required />
+                </label>
+            </div>
+            <button id="btn-search" class="btn btn-primary join-item">Search</button>
+        </div>
+    </section>
+    <section id="word-container" class="bg-gray-100 p-5 md:p-10 w-11/12 mx-auto my-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         <div class="text-center bg-sky-100 col-span-full rounded py-10 space-y-6 font-bangla">
             <p class="text-xl font-medium text-gray-300">আপনি এখনো কোন Lesson Select করেন নি</p>
             <h2 class="font-bold text-4xl">একটি Lesson Select করুন।</h2>
         </div>
     </section>
 
-    <!-- Open the modal using ID.showModal() method -->
-    <!-- <button class="btn" onclick="my_modal_5.showModal()">open modal</button> -->
-    <dialog id="my_modal_5" class="modal modal-bottom sm:modal-middle">
-        <div class="modal-box">
-            <div id="details-container" class=""></div>
-            <h3 class="text-lg font-bold">Hello!</h3>
-            <p class="py-4">Press ESC key or click the button below to close</p>
+    <dialog id="word_modal" class="modal modal-bottom sm:modal-middle">
+        <div class="modal-box w-11/12 max-w-lg">
+            <div id="details-container" class="space-y-5">
+
+            </div>
             <div class="modal-action">
                 <form method="dialog">
-                    <!-- if there is a button in form, it will close the modal -->
-                    <button class="btn">Close</button>
+
+                    <button type="submit" class="btn">Close</button>
                 </form>
             </div>
         </div>
     </dialog>
-    <script src="./script/index.js "></script>
+
+    <section class="w-11/12 mx-auto my-20">
+        <h2 class="text-3xl md:text-4xl font-bold text-center mb-6">
+            <span class="text-sky-400">Frequently</span> Asked Questions
+        </h2>
+
+        <div class="flex justify-center mb-10">
+            <label for="faq-search" class="sr-only">Search FAQs</label>
+            <input type="text" id="faq-search" placeholder="Search FAQs..." class="input input-bordered w-full max-w-md" aria-label="Search FAQs">
+            <button title="faq" id="btn-faq-search" class="btn ml-2 bg-sky-400 hover:bg-sky-500">
+      <i class="fa-solid fa-magnifying-glass"></i>
+    </button>
+        </div>
+
+        <div class="space-y-3">
+            <div class="collapse collapse-plus bg-gray-100">
+                <input title="ask" type="radio" name="faq-accordion" checked>
+                <div class="collapse-title font-medium">
+                    1. How can I start learning English on this website?
+                </div>
+                <div class="collapse-content text-sm">
+                    You can start by exploring our beginner lessons, interactive exercises, and quizzes. We also offer structured courses to guide you step by step.
+                </div>
+            </div>
+
+            <div class="collapse collapse-plus bg-gray-100">
+                <input title="ask" type="radio" name="faq-accordion">
+                <div class="collapse-title font-medium">
+                    2. Is this website free to use?
+                </div>
+                <div class="collapse-content text-sm">
+                    Yes. Most lessons and vocabulary features are completely free for learners.
+                </div>
+            </div>
+
+            <div class="collapse collapse-plus bg-gray-100">
+                <input title="faq" type="radio" name="faq-accordion">
+                <div class="collapse-title font-medium">
+                    3. Do I need to create an account?
+                </div>
+                <div class="collapse-content text-sm">
+                    No account is required for browsing vocabulary lessons. However, creating an account allows you to save your progress.
+                </div>
+            </div>
+
+            <div class="collapse collapse-plus bg-gray-100">
+                <input title="faq" type="radio" name="faq-accordion">
+                <div class="collapse-title font-medium">
+                    4. How can I build my English vocabulary?
+                </div>
+                <div class="collapse-content text-sm">
+                    Practice daily by learning new words, listening to pronunciations, reading examples, and using them in sentences.
+                </div>
+            </div>
+
+            <div class="collapse collapse-plus bg-gray-100">
+                <input title="faq" type="radio" name="faq-accordion">
+                <div class="collapse-title font-medium">
+                    5. Do you offer certificates for completed courses?
+                </div>
+                <div class="collapse-content text-sm">
+                    Currently we focus on vocabulary learning. Certification features may be added in the future.
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="border-t mt-20">
+        <div class="w-11/12 mx-auto py-10 flex flex-col md:flex-row justify-between items-center gap-6">
+
+            <div class="text-center md:text-left">
+                <div class="flex items-center justify-center md:justify-start gap-1 mb-2">
+                    <span class="font-bold text-lg">English</span>
+                    <img src="./assets/logo.png" class="w-6" alt="">
+                    <span class="font-bangla font-semibold">জানালা</span>
+                </div>
+                <p class="font-bangla text-sm">ইংরেজি শিখুন সহজে</p>
+                <p class="text-xs text-gray-500">Providing ED-Tech Applications since 2025</p>
+            </div>
+
+            <div class="text-center md:text-right">
+                <p class="text-sm mb-2">FOLLOW US</p>
+                <div class="flex gap-4 justify-center md:justify-end text-xl">
+                    <i class="fa-brands fa-facebook"></i>
+                    <i class="fa-brands fa-youtube"></i>
+                    <i class="fa-brands fa-instagram"></i>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <script src=" ./script/index.js "></script>
 </body>
 
 </html>
